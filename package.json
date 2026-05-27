@@ -1,0 +1,50 @@
+{
+  "name": "multi-tenant-rag",
+  "version": "1.0.0",
+  "description": "Multi-tenant RAG (Retrieval-Augmented Generation) system with strict tenant isolation and guardrails",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fastify": "^5.3.3",
+    "@fastify/cors": "^11.0.1",
+    "@fastify/multipart": "^9.0.3",
+    "@fastify/jwt": "^9.0.2",
+    "@fastify/rate-limit": "^10.2.1",
+    "@sinclair/typebox": "^0.34.33",
+    "drizzle-orm": "^0.44.2",
+    "pg": "^8.16.0",
+    "ioredis": "^5.6.1",
+    "openai": "^5.8.2",
+    "pdf-parse": "^1.1.1",
+    "uuid": "^11.1.0",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "dotenv": "^16.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "tsx": "^4.19.4",
+    "drizzle-kit": "^0.31.4",
+    "@types/node": "^22.15.21",
+    "@types/pg": "^8.15.4",
+    "@types/pdf-parse": "^1.1.4",
+    "@types/uuid": "^10.0.0",
+    "vitest": "^3.2.1",
+    "@vitest/coverage-v8": "^3.2.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
